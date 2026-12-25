@@ -1,5 +1,5 @@
-const CACHE = 'pulse-v6'
-const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png?v=4', '/icon-512.png?v=4']
+const CACHE = 'pulse-v7'
+const ASSETS = ['/', '/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png?v=5', '/icon-512.png?v=5']
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS))))
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
 self.addEventListener('fetch', (event) => {
