@@ -17,8 +17,8 @@ interface AppContextValue {
   ready: boolean
   unlocked: boolean
   adminUnlocked: boolean
-  setupPasscodes: (passcodes: { passcode1: string; passcode2: string; admin: string }) => Promise<void>
-  verifyPasscode: (stage: 'passcode1' | 'passcode2' | 'admin', value: string) => Promise<boolean>
+  setupPasscodes: (passcodes: { passcode: string; admin: string }) => Promise<void>
+  verifyPasscode: (stage: 'passcode' | 'admin', value: string) => Promise<boolean>
   unlock: () => void
   lock: () => void
   setAdminUnlocked: (value: boolean) => void
@@ -47,14 +47,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     adminUnlocked,
     async setupPasscodes(passcodes) {
       const hashes: PasscodeHashes = {
-        passcode1: await hashPasscode(passcodes.passcode1),
-        passcode2: await hashPasscode(passcodes.passcode2),
+        passcode: await hashPasscode(passcodes.passcode),
         admin: await hashPasscode(passcodes.admin),
       }
       setStore((current) => ({ ...current, passcodes: hashes }))
     },
     async verifyPasscode(stage, value) {
-      const expected = store.passcodes?.[stage]
+      const hashes = store.passcodes
+      const expected = stage === 'admin'
+        ? hashes?.admin
+        : hashes && ('passcode' in hashes ? hashes.passcode : hashes.passcode1)
       if (!expected) return false
       return (await hashPasscode(value)) === expected
     },

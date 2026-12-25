@@ -76,11 +76,9 @@ export interface AppSettings {
   routineExtras: Partial<Record<WorkoutKind, Exercise[]>>
 }
 
-export interface PasscodeHashes {
-  passcode1: string
-  passcode2: string
-  admin: string
-}
+export type PasscodeHashes =
+  | { passcode: string; admin: string }
+  | { passcode1: string; passcode2: string; admin: string }
 
 export interface Store {
   settings: AppSettings
