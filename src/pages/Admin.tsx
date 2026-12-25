@@ -7,7 +7,15 @@ import { useApp } from '../context/AppContext'
 import type { Exercise, Store, WorkoutKind } from '../types'
 
 const kinds: WorkoutKind[] = ['push', 'endurance', 'pull', 'stamina', 'legs', 'yoga', 'rest']
-const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const days = [
+  { name: 'Monday', index: 1 },
+  { name: 'Tuesday', index: 2 },
+  { name: 'Wednesday', index: 3 },
+  { name: 'Thursday', index: 4 },
+  { name: 'Friday', index: 5 },
+  { name: 'Saturday', index: 6 },
+  { name: 'Sunday', index: 0 },
+]
 
 export function Admin() {
   const { adminUnlocked } = useApp()
@@ -34,7 +42,7 @@ function ProgrammeSettings() {
   const [manualWeek, setManualWeek] = useState(store.settings.manualWeek?.toString() ?? '')
   const [rest, setRest] = useState(store.settings.defaultRest.toString())
   const save = () => updateSettings({ cycleStart, manualWeek: manualWeek ? Math.max(1, Math.min(8, Number(manualWeek))) : null, defaultRest: Math.max(0, Number(rest)) })
-  return <><SectionTitle title="Programme settings"/><Card className="form-card"><label>Cycle start date<Input type="date" value={cycleStart} onChange={(e) => setCycleStart(e.target.value)}/></label><label>Manual training week (1–8, optional)<Input inputMode="numeric" value={manualWeek} onChange={(e) => setManualWeek(e.target.value)}/></label><label>Default rest time (seconds)<Input inputMode="numeric" value={rest} onChange={(e) => setRest(e.target.value)}/></label><Button onClick={save}><Save size={16}/> Save programme settings</Button></Card><SectionTitle title="Weekly schedule"/><Card className="form-card">{days.map((day, index) => <label className="schedule-control" key={day}><span>{day}</span><select className="select" value={store.settings.schedule[index]} onChange={(e) => updateSettings({ schedule: { ...store.settings.schedule, [index]: e.target.value as WorkoutKind } })}>{kinds.map((kind) => <option key={kind} value={kind}>{scheduleLabels[kind]}</option>)}</select></label>)}</Card></>
+  return <><SectionTitle title="Programme settings"/><Card className="form-card"><label>Cycle start date<Input type="date" value={cycleStart} onChange={(e) => setCycleStart(e.target.value)}/></label><label>Manual training week (1–8, optional)<Input inputMode="numeric" value={manualWeek} onChange={(e) => setManualWeek(e.target.value)}/></label><label>Default rest time (seconds)<Input inputMode="numeric" value={rest} onChange={(e) => setRest(e.target.value)}/></label><Button onClick={save}><Save size={16}/> Save programme settings</Button></Card><SectionTitle title="Weekly schedule"/><Card className="form-card">{days.map(({ name, index }) => <label className="schedule-control" key={name}><span>{name}</span><select className="select" value={store.settings.schedule[index]} onChange={(e) => updateSettings({ schedule: { ...store.settings.schedule, [index]: e.target.value as WorkoutKind } })}>{kinds.map((kind) => <option key={kind} value={kind}>{scheduleLabels[kind]}</option>)}</select></label>)}</Card></>
 }
 
 function ExerciseManager() {

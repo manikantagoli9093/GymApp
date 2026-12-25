@@ -33,11 +33,11 @@ export function durationLabel(seconds: number) {
 }
 
 export function weekDates(now = new Date()) {
-  const sunday = new Date(now)
-  sunday.setDate(now.getDate() - now.getDay())
+  const monday = new Date(now)
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7))
   return Array.from({ length: 7 }, (_, index) => {
-    const day = new Date(sunday)
-    day.setDate(sunday.getDate() + index)
+    const day = new Date(monday)
+    day.setDate(monday.getDate() + index)
     return day
   })
 }
